@@ -1,0 +1,73 @@
+{
+  "kind": "collectionType",
+  "collectionName": "pratos",
+  "info": {
+    "singularName": "prato",
+    "pluralName": "pratos",
+    "displayName": "Prato"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nome": {
+      "type": "string",
+      "required": true
+    },
+    "descricao": {
+      "type": "text"
+    },
+    "preco": {
+      "type": "decimal",
+      "required": true,
+      "default": 1
+    },
+    "imagem": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "rating": {
+      "type": "decimal"
+    },
+    "slogan": {
+      "type": "string"
+    },
+    "tempoEntrega": {
+      "type": "integer"
+    },
+    "precoEntrega": {
+      "type": "decimal"
+    },
+    "categorias": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::categoria.categoria",
+      "mappedBy": "pratos"
+    },
+    "cardapio": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::cardapio.cardapio",
+      "inversedBy": "pratos"
+    },
+    "restaurante": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::restaurante.restaurante",
+      "inversedBy": "pratoes"
+    },
+    "users_like": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "plugin::users-permissions.user",
+      "mappedBy": "prato_likes"
+    }
+  }
+}

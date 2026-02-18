@@ -1,0 +1,65 @@
+{
+    "kind": "collectionType",
+    "collectionName": "pedidos",
+    "info": {
+        "singularName": "pedido",
+        "pluralName": "pedidos",
+        "displayName": "Pedido"
+    },
+    "options": {
+        "draftAndPublish": true
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "user": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "plugin::users-permissions.user",
+            "inversedBy": "pedidos"
+        },
+        "item_pedidos": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::item-pedido.item-pedido",
+            "mappedBy": "pedido"
+        },
+        "estado": {
+            "type": "enumeration",
+            "required": true,
+            "default": "pendente",
+            "enum": [
+                "pendente",
+                "em preparação",
+                "pronto",
+                "a caminho",
+                "entregue",
+                "cancelado"
+            ]
+        },
+        "total": {
+            "type": "biginteger",
+            "default": "0"
+        },
+        "submetido": {
+            "type": "boolean",
+            "required": true,
+            "default": false
+        },
+        "valorEntrega": {
+            "type": "decimal",
+            "default": 0
+        },
+        "desconto": {
+            "type": "decimal",
+            "default": 0
+        },
+        "restaurante": {
+            "type": "relation",
+            "relation": "oneToOne",
+            "target": "api::restaurante.restaurante"
+        },
+        "selecionado": {
+            "type": "boolean"
+        }
+    }
+}

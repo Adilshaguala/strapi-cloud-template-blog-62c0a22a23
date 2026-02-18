@@ -1,0 +1,30 @@
+{
+    "kind": "collectionType",
+    "collectionName": "cardapios",
+    "info": {
+        "singularName": "cardapio",
+        "pluralName": "cardapios",
+        "displayName": "Cardapio"
+    },
+    "options": {
+        "draftAndPublish": true
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "nome": {
+            "type": "string"
+        },
+        "restaurante": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::restaurante.restaurante",
+            "inversedBy": "cardapios"
+        },
+        "pratos": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::prato.prato",
+            "mappedBy": "cardapio"
+        }
+    }
+}

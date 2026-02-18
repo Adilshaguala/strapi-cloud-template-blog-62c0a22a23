@@ -1,0 +1,98 @@
+{
+    "kind": "collectionType",
+    "collectionName": "restaurantes",
+    "info": {
+        "singularName": "restaurante",
+        "pluralName": "restaurantes",
+        "displayName": "Restaurante"
+    },
+    "options": {
+        "draftAndPublish": true
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "nome": {
+            "type": "string",
+            "required": true,
+            "unique": true
+        },
+        "slogan": {
+            "type": "string"
+        },
+        "descricao": {
+            "type": "text"
+        },
+        "logotipo": {
+            "type": "media",
+            "multiple": false,
+            "allowedTypes": [
+                "images",
+                "files",
+                "videos",
+                "audios"
+            ]
+        },
+        "banner": {
+            "type": "media",
+            "multiple": true,
+            "allowedTypes": [
+                "images",
+                "files",
+                "videos",
+                "audios"
+            ]
+        },
+        "latitude": {
+            "type": "string"
+        },
+        "longitude": {
+            "type": "string"
+        },
+        "fundo": {
+            "type": "media",
+            "multiple": false,
+            "allowedTypes": [
+                "images",
+                "files",
+                "videos",
+                "audios"
+            ]
+        },
+        "email": {
+            "type": "string"
+        },
+        "telefone": {
+            "type": "string"
+        },
+        "rating": {
+            "type": "decimal"
+        },
+        "cardapios": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::cardapio.cardapio",
+            "mappedBy": "restaurante"
+        },
+        "pratoes": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::prato.prato",
+            "mappedBy": "restaurante"
+        },
+        "localizacao": {
+            "type": "string"
+        },
+        "promocaos": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::promocao.promocao",
+            "mappedBy": "restaurante"
+        },
+        "user_likes": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "plugin::users-permissions.user",
+            "mappedBy": "restaurante_likes"
+        }
+    }
+}

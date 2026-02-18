@@ -1,0 +1,18 @@
+{
+  "kind": "collectionType",
+  "collectionName": "carros",
+  "info": {
+    "singularName": "carro",
+    "pluralName": "carros",
+    "displayName": "carro"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "cor": {
+      "type": "string"
+    }
+  }
+}
